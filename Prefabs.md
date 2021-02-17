@@ -13,9 +13,11 @@ However, we can't rely on this because we're trying to avoid inheritance! As exp
 
 ### Prefab reference component
 
-The current solution is for entities to store a component which references Prefabs defined in configs. When the entity loads, we look for the prefab associated with our reference and apply components from it as instructed. [[Static, instance, and persisting components]] explains how these components are added.
+We store our prefabs in config files. These contain [[Static, instance, and persisting components]], which can be added to a geary entity.
 
-TL;DR we add the same instance of static components for all instances of this prefab, we deserialize non-static components in this prefab every time an instance needs them.
+Static components in our prefabs get created when we first deserialize the prefab, and one instance is added as a component for all instances of the prefab. We don't want to persist these components on entities because we know it makes sense for all entities made from this prefab to share them. Storing them on each entity writes unnecessary data, slows down serialization, and forces us to make migrations if we ever make updates.
+
+With this in mind, the current solution is for entities to store a reference to a prefab. A component stores this reference as a string corresponding to prefab config's name. When the entity loads, we look for the this prefab component and apply components from the prefab as instructed.
 
 ### Planned improvements
 
