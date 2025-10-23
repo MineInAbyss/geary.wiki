@@ -1,1 +1,1 @@
-Please visit the project wiki on https://wiki.mineinabyss.com/geary
+Please visit the project wiki on https://docs.mineinabyss.com/geary
